@@ -75,6 +75,29 @@
       text-transform: uppercase;
     }
 
+    .site-nav {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .site-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a[aria-current="page"] {
+      color: var(--accent);
+      background: var(--accent-light);
+    }
+
     .layout {
       display: flex;
       max-width: 1120px;
@@ -429,6 +452,10 @@
 
     @media (max-width: 600px) {
       .page-header { padding: 16px 20px; }
+      .header-divider,
+      .header-label { display: none; }
+      .site-nav { gap: 4px; }
+      .site-nav a { padding: 7px 9px; font-size: 12px; }
       .layout { padding: 0 16px; }
       .doc-title { font-size: 28px; }
       .summary-section { padding: 20px; }
@@ -450,6 +477,10 @@
   <span class="app-wordmark">BraceTime</span>
   <div class="header-divider"></div>
   <span class="header-label">Privacy Policy</span>
+  <nav class="site-nav" aria-label="Site navigation">
+    <a href="./home/">Home</a>
+    <a href="./" aria-current="page">Privacy</a>
+  </nav>
 </header>
 
 <div class="layout">
